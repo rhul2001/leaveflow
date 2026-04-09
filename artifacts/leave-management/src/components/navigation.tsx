@@ -44,7 +44,7 @@ export function Navigation() {
         <div className="p-6">
           <div className="flex items-center gap-2 font-bold text-xl text-primary">
             <Shield className="h-6 w-6" />
-            <span>Optime</span>
+            <span>LeaveFlow</span>
           </div>
         </div>
         
@@ -73,7 +73,7 @@ export function Navigation() {
       <div className="md:hidden flex items-center justify-between p-4 border-b bg-card">
         <div className="flex items-center gap-2 font-bold text-xl text-primary">
           <Shield className="h-6 w-6" />
-          <span>Optime</span>
+          <span>LeaveFlow</span>
         </div>
         <Sheet>
           <SheetTrigger asChild>
@@ -85,7 +85,7 @@ export function Navigation() {
             <div className="p-6">
               <div className="flex items-center gap-2 font-bold text-xl text-primary">
                 <Shield className="h-6 w-6" />
-                <span>Optime</span>
+                <span>LeaveFlow</span>
               </div>
             </div>
             <div className="px-4 py-2">

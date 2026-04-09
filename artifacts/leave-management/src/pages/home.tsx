@@ -8,7 +8,7 @@ export function Home() {
       <header className="px-6 py-4 flex items-center justify-between border-b bg-card">
         <div className="flex items-center gap-2 font-bold text-2xl text-primary">
           <Shield className="h-8 w-8" />
-          <span>Optime</span>
+          <span>LeaveFlow</span>
         </div>
         <div className="flex gap-4">
           <Link href="/sign-in">
@@ -25,7 +25,7 @@ export function Home() {
           Time off, <span className="text-primary">simplified.</span>
         </h1>
         <p className="text-xl text-muted-foreground mb-10 max-w-2xl">
-          Optime is the modern leave management platform that respects your time. 
+          LeaveFlow is the modern leave management platform that respects your time. 
           Clear balances, seamless requests, and organized team calendars in one place.
         </p>
 
@@ -55,7 +55,7 @@ export function Home() {
       </main>
 
       <footer className="py-6 text-center text-sm text-muted-foreground border-t">
-        © {new Date().getFullYear()} Optime Leave Management. All rights reserved.
+        © {new Date().getFullYear()} LeaveFlow. All rights reserved.
       </footer>
     </div>
   );
