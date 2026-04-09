@@ -5,9 +5,11 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useGetMe } from "@workspace/api-client-react";
 
 import { Layout } from "@/components/layout";
 import { Home } from "@/pages/home";
+import { Onboarding } from "@/pages/onboarding";
 import { Dashboard } from "@/pages/dashboard";
 import { LeavesList } from "@/pages/leaves/index";
 import { NewLeave } from "@/pages/leaves/new";
@@ -31,8 +33,6 @@ if (!clerkPubKey) {
 }
 
 function SignInPage() {
-  // To update login providers, app branding, or OAuth settings use the Auth
-  // pane in the workspace toolbar. More information can be found in the Replit docs.
   return (
     <div className="flex min-h-screen items-center justify-center p-4 bg-muted/30">
       <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
@@ -41,8 +41,6 @@ function SignInPage() {
 }
 
 function SignUpPage() {
-  // To update login providers, app branding, or OAuth settings use the Auth
-  // pane in the workspace toolbar. More information can be found in the Replit docs.
   return (
     <div className="flex min-h-screen items-center justify-center p-4 bg-muted/30">
       <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
@@ -85,13 +83,47 @@ function HomeRedirect() {
   );
 }
 
+/**
+ * Wraps a protected page.
+ * - If signed out → redirect to home
+ * - If signed in but no name → redirect to onboarding
+ * - Otherwise render in Layout
+ */
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
+  const { data: user, isLoading } = useGetMe();
+
   return (
     <>
       <Show when="signed-in">
-        <Layout>
-          <Component />
-        </Layout>
+        {isLoading ? null : !user?.firstName ? (
+          <Redirect to="/onboarding" />
+        ) : (
+          <Layout>
+            <Component />
+          </Layout>
+        )}
+      </Show>
+      <Show when="signed-out">
+        <Redirect to="/" />
+      </Show>
+    </>
+  );
+}
+
+/**
+ * Onboarding route — only accessible when signed in; if already set up, skip to dashboard.
+ */
+function OnboardingRoute() {
+  const { data: user, isLoading } = useGetMe();
+
+  return (
+    <>
+      <Show when="signed-in">
+        {isLoading ? null : user?.firstName ? (
+          <Redirect to="/dashboard" />
+        ) : (
+          <Onboarding />
+        )}
       </Show>
       <Show when="signed-out">
         <Redirect to="/" />
@@ -117,14 +149,15 @@ function ClerkProviderWithRoutes() {
             <Route path="/" component={HomeRedirect} />
             <Route path="/sign-in/*?" component={SignInPage} />
             <Route path="/sign-up/*?" component={SignUpPage} />
-            
+            <Route path="/onboarding" component={OnboardingRoute} />
+
             <Route path="/dashboard" component={() => <ProtectedRoute component={Dashboard} />} />
             <Route path="/leaves" component={() => <ProtectedRoute component={LeavesList} />} />
             <Route path="/leaves/new" component={() => <ProtectedRoute component={NewLeave} />} />
             <Route path="/leaves/:id" component={() => <ProtectedRoute component={LeaveDetail} />} />
             <Route path="/calendar" component={() => <ProtectedRoute component={CalendarView} />} />
             <Route path="/balances" component={() => <ProtectedRoute component={Balances} />} />
-            
+
             <Route component={NotFound} />
           </Switch>
           <Toaster />
